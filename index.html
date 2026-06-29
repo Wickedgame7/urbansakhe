@@ -196,8 +196,8 @@
   .work2-v { position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line-soft); }
   .work2-wide { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line-soft); margin-top: 16px; }
   .work2-v video, .work2-wide video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .vbtn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 0; background: linear-gradient(to top, rgba(0,8,0,0.55), rgba(0,8,0,0.12)); transition: background 0.4s var(--ease); z-index: 2; }
-  .vbtn:hover { background: linear-gradient(to top, rgba(0,8,0,0.4), rgba(0,8,0,0.05)); }
+  .vbtn { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 24px; cursor: pointer; border: 0; background: linear-gradient(to top, rgba(0,8,0,0.7), rgba(0,8,0,0) 55%); transition: background 0.4s var(--ease); z-index: 2; }
+  .vbtn:hover { background: linear-gradient(to top, rgba(0,8,0,0.85), rgba(0,8,0,0.05) 55%); }
   .vbtn i { width: 60px; height: 60px; background: var(--accent); display: flex; align-items: center; justify-content: center; transition: transform 0.4s var(--ease); }
   .vbtn:hover i { transform: scale(1.08); }
   .vbtn i::after { content: ""; border-left: 17px solid #000800; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
@@ -400,11 +400,11 @@
       <h2 class="h2 lm"><span class="ln"><span>Some of our work</span></span></h2>
     </div>
     <div class="work2-verticals">
-      <div class="work2-v reveal"><video playsinline preload="none" poster="https://picsum.photos/seed/urbansakhe-reel-1/720/1280"><source src="work-1.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
-      <div class="work2-v reveal d1"><video playsinline preload="none" poster="https://picsum.photos/seed/urbansakhe-reel-2/720/1280"><source src="work-2.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
-      <div class="work2-v reveal d2"><video playsinline preload="none" poster="https://picsum.photos/seed/urbansakhe-reel-3/720/1280"><source src="work-3.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
+      <div class="work2-v reveal"><video playsinline preload="none" poster="work-1.jpg"><source src="work-1.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
+      <div class="work2-v reveal d1"><video playsinline preload="none" poster="work-2.jpg"><source src="work-2.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
+      <div class="work2-v reveal d2"><video playsinline preload="none" poster="work-3.jpg"><source src="work-3.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
     </div>
-    <div class="work2-wide reveal"><video playsinline preload="none" poster="https://picsum.photos/seed/urbansakhe-wide-1/1280/720"><source src="work-wide.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
+    <div class="work2-wide reveal"><video playsinline preload="none" poster="work-wide.jpg"><source src="work-wide.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
   </div>
 </section>
 
