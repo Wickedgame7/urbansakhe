@@ -11,7 +11,6 @@
 <style>
 
 
-
   /* ============ TOKENS ============
      Pure monochrome, dark theme locked. No accent color. Radius: 0 everywhere. */
   :root {
@@ -36,7 +35,8 @@
   html.smooth { scroll-behavior: smooth; }
 
   body {
-    background: var(--bg);
+    background: radial-gradient(135% 95% at 88% -12%, rgba(13,48,28,0.55), transparent 52%), radial-gradient(115% 85% at -12% 112%, rgba(9,36,21,0.5), transparent 48%), var(--bg);
+    background-attachment: fixed;
     color: var(--ink);
     font-family: var(--font-b);
     font-weight: 400;
@@ -48,6 +48,10 @@
   img, video { display: block; max-width: 100%; }
   ::selection { background: var(--accent); color: #000800; }
   .ac { color: var(--accent); }
+  /* ambient green/black depth */
+  body::before { content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(15,54,32,0.5), rgba(15,54,32,0) 70%); filter: blur(34px); animation: aurora 30s ease-in-out infinite alternate; }
+  @keyframes aurora { 0% { transform: translate(-10%, -8%) scale(1); } 100% { transform: translate(10%, 10%) scale(1.28); } }
+  .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; transform-origin: 0 50%; transform: scaleX(0); background: var(--accent); z-index: 70; will-change: transform; }
 
   .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 36px; }
 
@@ -175,6 +179,29 @@
   .impact-lines { display: grid; gap: clamp(8px, 1.6vh, 20px); }
   .impact-line { font-family: var(--font-d); font-weight: 500; font-size: clamp(2.2rem, 6.2vw, 5.2rem); letter-spacing: -0.03em; line-height: 1.04; }
 
+  /* ============ SOLUTIONS ============ */
+  .solutions-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .sol-card { position: relative; background: var(--bg-2); border: 1px solid var(--line-soft); padding: 34px 32px 30px; overflow: hidden; display: flex; flex-direction: column; min-height: 208px; transition: border-color 0.5s var(--ease), transform 0.5s var(--ease); }
+  .sol-card::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 0; background: var(--accent); transition: width 0.55s var(--ease); }
+  .sol-card:hover { border-color: rgba(246,76,29,0.45); transform: translateY(-4px); box-shadow: 0 14px 44px -22px rgba(246,76,29,0.3); }
+  .sol-card:hover::before { width: 100%; }
+  .sol-num { position: absolute; top: 16px; right: 26px; font-family: var(--font-d); font-weight: 600; font-size: 3.2rem; line-height: 1; color: rgba(242,240,234,0.05); }
+  .sol-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent); }
+  .sol-name { font-family: var(--font-d); font-weight: 500; font-size: clamp(1.35rem, 2vw, 1.85rem); letter-spacing: -0.02em; line-height: 1.08; margin-top: auto; padding-top: 26px; }
+  .sol-desc { color: var(--ink-dim); font-size: 0.97rem; line-height: 1.55; margin-top: 12px; max-width: 44ch; }
+  .s1, .s2 { grid-column: span 6; }
+  .s3, .s4, .s5 { grid-column: span 4; }
+  /* ============ WORK SHOWCASE ============ */
+  .work2-verticals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .work2-v { position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line-soft); }
+  .work2-wide { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line-soft); margin-top: 16px; }
+  .work2-v video, .work2-wide video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vbtn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 0; background: linear-gradient(to top, rgba(0,8,0,0.55), rgba(0,8,0,0.12)); transition: background 0.4s var(--ease); z-index: 2; }
+  .vbtn:hover { background: linear-gradient(to top, rgba(0,8,0,0.4), rgba(0,8,0,0.05)); }
+  .vbtn i { width: 60px; height: 60px; background: var(--accent); display: flex; align-items: center; justify-content: center; transition: transform 0.4s var(--ease); }
+  .vbtn:hover i { transform: scale(1.08); }
+  .vbtn i::after { content: ""; border-left: 17px solid #000800; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+
   /* ============ WORK ============ */
   .work-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
   .work-item { display: block; }
@@ -192,18 +219,16 @@
 
   /* ============ APPROACH ============ */
   .approach { background: var(--bg-2); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
-  .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 130px); align-items: start; }
-  .statement { font-family: var(--font-d); font-size: clamp(1.7rem, 3vw, 2.7rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
-  .principles { position: relative; display: grid; gap: 44px; padding-left: 36px; }
-  .principles::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; background: var(--line); }
-  .principles::after { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform 1.4s var(--ease) 0.15s; }
-  .principles.in::after { transform: scaleY(1); }
-  .principle { position: relative; }
-  .principle::before { content: ""; position: absolute; left: -36px; top: 13px; width: 15px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease) 0.35s; }
-  .principle.in::before { transform: scaleX(1); }
-  .principle .pt { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; transition: color 0.4s var(--ease); }
-  .principle:hover .pt { color: var(--accent); }
-  .principle .pd { color: var(--ink-dim); margin-top: 12px; font-size: 1rem; line-height: 1.6; max-width: 46ch; }
+  .approach .label { margin-bottom: 26px; }
+  .ap-statement { font-family: var(--font-d); font-weight: 500; font-size: clamp(1.9rem, 3.6vw, 3.3rem); letter-spacing: -0.025em; line-height: 1.1; max-width: 20ch; }
+  .ap-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; margin-top: clamp(56px, 8vh, 110px); }
+  .ap-point { position: relative; padding-top: 30px; border-top: 1px solid var(--line); }
+  .ap-point::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--accent); transition: width 0.85s var(--ease); }
+  .ap-point.in::before { width: 64px; }
+  .ap-num { font-family: var(--font-d); font-weight: 600; font-size: 2.5rem; line-height: 1; color: var(--accent); transition: opacity 0.4s var(--ease); }
+  .ap-t { font-family: var(--font-d); font-weight: 600; font-size: 1.22rem; letter-spacing: -0.01em; margin-top: 22px; transition: color 0.4s var(--ease); }
+  .ap-point:hover .ap-t { color: var(--accent); }
+  .ap-d { color: var(--ink-dim); font-size: 0.98rem; line-height: 1.6; margin-top: 12px; max-width: 34ch; }
 
   /* ============ PROCESS ============ */
   .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
@@ -259,6 +284,7 @@
     .frame img { transform: none; }
     .marquee-track { animation: none; }
     .grain { animation: none; }
+    body::before { animation: none; }
   }
 
   /* ============ RESPONSIVE ============ */
@@ -270,21 +296,29 @@
     .svc-arrow { display: none; }
     .svc-desc { max-width: none; }
     .approach-grid, .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+    .ap-points { grid-template-columns: 1fr; gap: 30px; }
+    .ap-statement { max-width: none; }
     .work-grid { grid-template-columns: repeat(6, 1fr); gap: 12px; }
     .w-a, .w-d { grid-column: span 6; } .w-b, .w-c, .w-e, .w-f { grid-column: span 3; }
     .process-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 28px; }
+    .solutions-grid { grid-template-columns: repeat(6, 1fr); }
+    .s1, .s2, .s3, .s4 { grid-column: span 3; }
+    .s5 { grid-column: span 6; }
   }
   @media (max-width: 560px) {
     .wrap { padding: 0 18px; }
     .work-grid { grid-template-columns: 1fr; }
     .w-a,.w-b,.w-c,.w-d,.w-e,.w-f { grid-column: span 1; aspect-ratio: 4/3; }
     .process-grid { grid-template-columns: 1fr; }
+    .solutions-grid { grid-template-columns: 1fr; }
+    .work2-verticals { gap: 10px; }
     .foot-grid { align-items: flex-start; } .foot .meta { text-align: left; }
   }
 </style>
 </head>
 <body>
 
+<div class="scroll-progress" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
 <!-- ============ NAV ============ -->
@@ -292,7 +326,8 @@
   <div class="wrap">
     <a href="#top" class="brand"><span class="ac">U</span>rban<span class="ac">S</span>akhe</a>
     <nav class="nav-links">
-      <a href="#services" class="navlink">Services</a>
+      <a href="#solutions" class="navlink">Solutions</a>
+      <a href="#work" class="navlink">Work</a>
       <a href="#impact" class="navlink">Impact</a>
       <a href="#approach" class="navlink">Approach</a>
       <a href="#process" class="navlink">Process</a>
@@ -338,48 +373,38 @@
 </div>
 <div class="marquee-note"><span>Our partner developers</span></div>
 
-<!-- ============ SERVICES ============ -->
-<section class="sec" id="services">
+<!-- ============ SOLUTIONS ============ -->
+<section class="sec" id="solutions">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label reveal">What we make</p>
+      <p class="label reveal">What we produce</p>
       <h2 class="h2 lm">
-        <span class="ln"><span>Cinematic content that</span></span>
-        <span class="ln"><span>makes a project sell.</span></span>
+        <span class="ln"><span>Five films,</span></span>
+        <span class="ln"><span>built for every stage.</span></span>
       </h2>
     </div>
-    <div class="svc-list">
-      <div class="svc-row reveal">
-        <span class="svc-num">01</span>
-        <div class="svc-title">Cinematic render videos</div>
-        <div class="svc-desc">We turn static architectural renders into cinematic films that sell the project, not just show it.</div>
-        <span class="svc-arrow" aria-hidden="true">→</span>
-      </div>
-      <div class="svc-row reveal">
-        <span class="svc-num">02</span>
-        <div class="svc-title">Render enhancement<br>and new angles</div>
-        <div class="svc-desc">AI-enhanced renders with sharper detail, plus camera angles and perspectives the original set never captured.</div>
-        <span class="svc-arrow" aria-hidden="true">→</span>
-      </div>
-      <div class="svc-row reveal">
-        <span class="svc-num">03</span>
-        <div class="svc-title">Realistic human<br>integration</div>
-        <div class="svc-desc">Believable people inside the space, so buyers feel the life of the project, not only its geometry.</div>
-        <span class="svc-arrow" aria-hidden="true">→</span>
-      </div>
-      <div class="svc-row reveal">
-        <span class="svc-num">04</span>
-        <div class="svc-title">Lifestyle storytelling</div>
-        <div class="svc-desc">Scenes that let buyers experience the life of a place before construction is complete.</div>
-        <span class="svc-arrow" aria-hidden="true">→</span>
-      </div>
-      <div class="svc-row reveal">
-        <span class="svc-num">05</span>
-        <div class="svc-title">Ads and motion content</div>
-        <div class="svc-desc">Ad-style marketing videos, motion graphics and promotional content, ready for every platform.</div>
-        <span class="svc-arrow" aria-hidden="true">→</span>
-      </div>
+    <div class="solutions-grid">
+      <div class="sol-card s1 reveal"><span class="sol-num">01</span><span class="sol-tag">Brand asset</span><div class="sol-name">Architectural Brand Film</div><p class="sol-desc">The project, its architecture and infrastructure in cinematic form. A modern replacement for the traditional render video.</p></div>
+      <div class="sol-card s2 reveal d1"><span class="sol-num">02</span><span class="sol-tag">Brand asset</span><div class="sol-name">Lifestyle Brand Film</div><p class="sol-desc">People, emotion and the way of life. The buyer sees themselves living in the space.</p></div>
+      <div class="sol-card s3 reveal"><span class="sol-num">03</span><span class="sol-tag">Conversion</span><div class="sol-name">Investment Story</div><p class="sol-desc">Presents the location and the views, and shows why the project is worth investing in.</p></div>
+      <div class="sol-card s4 reveal d1"><span class="sol-num">04</span><span class="sol-tag">Campaign</span><div class="sol-name">Targeted Ad Campaigns</div><p class="sol-desc">Short, segmented videos for specific audiences. Built for ad campaigns that perform.</p></div>
+      <div class="sol-card s5 reveal d2"><span class="sol-num">05</span><span class="sol-tag">Campaign</span><div class="sol-name">Promotional Videos</div><p class="sol-desc">Short pieces for offers, promotions and moving the decision forward.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ WORK SHOWCASE ============ -->
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 lm"><span class="ln"><span>Some of our work</span></span></h2>
+    </div>
+    <div class="work2-verticals">
+      <div class="work2-v reveal"><video playsinline preload="none" poster="https://picsum.photos/seed/urbansakhe-reel-1/720/1280"><source src="work-1.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
+      <div class="work2-v reveal d1"><video playsinline preload="none" poster="https://picsum.photos/seed/urbansakhe-reel-2/720/1280"><source src="work-2.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
+      <div class="work2-v reveal d2"><video playsinline preload="none" poster="https://picsum.photos/seed/urbansakhe-reel-3/720/1280"><source src="work-3.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
+    </div>
+    <div class="work2-wide reveal"><video playsinline preload="none" poster="https://picsum.photos/seed/urbansakhe-wide-1/1280/720"><source src="work-wide.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
   </div>
 </section>
 
@@ -395,27 +420,16 @@
   </div>
 </section>
 
+
 <!-- ============ APPROACH ============ -->
 <section class="sec approach" id="approach">
   <div class="wrap">
-    <div class="approach-grid">
-      <div class="reveal">
-        <p class="statement">Standard marketing describes the building. We build the <span class="ac">experience</span> that lets a buyer live in it first.</p>
-      </div>
-      <div class="principles draw">
-        <div class="principle reveal">
-          <div class="pt">Faster than traditional production</div>
-          <div class="pd">Cinematic results in a fraction of the time a conventional production pipeline demands.</div>
-        </div>
-        <div class="principle reveal d1">
-          <div class="pt">Marketing-driven, not decorative</div>
-          <div class="pd">Every frame is built on strategy and audience. Creative made to sell, not only to look good.</div>
-        </div>
-        <div class="principle reveal d2">
-          <div class="pt">Built for every platform</div>
-          <div class="pd">Delivered in 16:9, 1:1 and 9:16, ready for every screen and channel from the first export.</div>
-        </div>
-      </div>
+    <p class="label reveal">Approach</p>
+    <p class="ap-statement reveal d1">Standard marketing describes the building. We build the <span class="ac">experience</span> that lets a buyer live in it first.</p>
+    <div class="ap-points">
+      <div class="ap-point reveal"><div class="ap-num">01</div><div class="ap-t">Faster than traditional production</div><p class="ap-d">Cinematic results in a fraction of the time a conventional production pipeline demands.</p></div>
+      <div class="ap-point reveal d1"><div class="ap-num">02</div><div class="ap-t">Marketing-driven, not decorative</div><p class="ap-d">Every frame is built on strategy and audience. Creative made to sell, not only to look good.</p></div>
+      <div class="ap-point reveal d2"><div class="ap-num">03</div><div class="ap-t">Built for every platform</div><p class="ap-d">Delivered in 16:9, 1:1 and 9:16, ready for every screen and channel from the first export.</p></div>
     </div>
   </div>
 </section>
@@ -531,6 +545,20 @@
         btn.style.transform = 'translate(' + (x * 0.25) + 'px,' + (y * 0.35) + 'px)';
       });
       btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
+    });
+  })();
+  (function () {
+    var sp=document.querySelector('.scroll-progress'); if(!sp) return;
+    var d=document.documentElement;
+    var onSc=function(){ var max=d.scrollHeight-d.clientHeight; sp.style.transform='scaleX('+(max>0?d.scrollTop/max:0)+')'; };
+    window.addEventListener('scroll', onSc, { passive:true }); window.addEventListener('resize', onSc, { passive:true }); onSc();
+  })();
+  (function () {
+    document.querySelectorAll('.vbtn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var v=btn.parentElement.querySelector('video');
+        if(!v) return; v.setAttribute('controls',''); btn.style.display='none'; v.play();
+      });
     });
   })();
 </script>
