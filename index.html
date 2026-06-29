@@ -201,6 +201,9 @@
   .vbtn i { width: 60px; height: 60px; background: var(--accent); display: flex; align-items: center; justify-content: center; transition: transform 0.4s var(--ease); }
   .vbtn:hover i { transform: scale(1.08); }
   .vbtn i::after { content: ""; border-left: 17px solid #000800; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+  .wcover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--bg-2); pointer-events: none; z-index: 1; }
+  .wcover img { width: auto; height: auto; max-width: 58%; max-height: 22%; opacity: 0.95; }
+  .work2-wide .wcover img { max-width: 46%; max-height: 30%; }
 
   /* ============ WORK ============ */
   .work-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
@@ -400,11 +403,11 @@
       <h2 class="h2 lm"><span class="ln"><span>Some of our work</span></span></h2>
     </div>
     <div class="work2-verticals">
-      <div class="work2-v reveal"><video playsinline preload="none" poster="work-1.jpg"><source src="work-1.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
-      <div class="work2-v reveal d1"><video playsinline preload="none" poster="work-2.jpg"><source src="work-2.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
-      <div class="work2-v reveal d2"><video playsinline preload="none" poster="work-3.jpg"><source src="work-3.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
+      <div class="work2-v reveal"><video playsinline preload="none"><source src="work-1.mp4" type="video/mp4" /></video><div class="wcover"><img src="logo-artex.png" alt="Artex" /></div><button class="vbtn" aria-label="Play video"><i></i></button></div>
+      <div class="work2-v reveal d1"><video playsinline preload="none"><source src="work-2.mp4" type="video/mp4" /></video><div class="wcover"><img src="logo-trio.png" alt="Lisi Trio" /></div><button class="vbtn" aria-label="Play video"><i></i></button></div>
+      <div class="work2-v reveal d2"><video playsinline preload="none"><source src="work-3.mp4" type="video/mp4" /></video><div class="wcover"><img src="logo-tempo.png" alt="Tempo" /></div><button class="vbtn" aria-label="Play video"><i></i></button></div>
     </div>
-    <div class="work2-wide reveal"><video playsinline preload="none" poster="work-wide.jpg"><source src="work-wide.mp4" type="video/mp4" /></video><button class="vbtn" aria-label="Play video"><i></i></button></div>
+    <div class="work2-wide reveal"><video playsinline preload="none"><source src="work-wide.mp4" type="video/mp4" /></video><div class="wcover"><img src="logo-metropol.png" alt="Metropol" /></div><button class="vbtn" aria-label="Play video"><i></i></button></div>
   </div>
 </section>
 
@@ -556,8 +559,8 @@
   (function () {
     document.querySelectorAll('.vbtn').forEach(function(btn){
       btn.addEventListener('click', function(){
-        var v=btn.parentElement.querySelector('video');
-        if(!v) return; v.setAttribute('controls',''); btn.style.display='none'; v.play();
+        var t=btn.parentElement; var v=t.querySelector('video'); var c=t.querySelector('.wcover');
+        if(!v) return; if(c) c.style.display='none'; v.setAttribute('controls',''); btn.style.display='none'; v.play();
       });
     });
   })();
